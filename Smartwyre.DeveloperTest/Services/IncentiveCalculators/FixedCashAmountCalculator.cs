@@ -8,8 +8,9 @@ public class FixedCashAmountCalculator : IIncentiveCalculator
 
     public decimal CalculateRebate(Rebate rebate, Product product, CalculateRebateRequest request)
     {
-        if (rebate?.Amount <= 0) return 0;
-        if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedCashAmount)) return 0;
+        if (rebate.Amount <= 0 || !product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedCashAmount))
+            return 0;
+
         return rebate.Amount;
     }
 }

@@ -6,8 +6,12 @@ public class RebateDataStore : IRebateDataStore
 {
     public Rebate GetRebate(string rebateIdentifier)
     {
-        // Access database to retrieve account, code removed for brevity 
-        return new Rebate();
+        return new Rebate
+        {
+            Identifier = rebateIdentifier,
+            Incentive = IncentiveType.FixedCashAmount,
+            Amount = 100m
+        };
     }
 
     public void StoreCalculationResult(Rebate account, decimal rebateAmount)

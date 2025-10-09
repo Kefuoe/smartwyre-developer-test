@@ -11,7 +11,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        // 1️⃣ Setup dependency injection
+        // Setup dependency injection
         var services = new ServiceCollection();
 
         // Register Data Stores
@@ -28,10 +28,10 @@ class Program
 
         var serviceProvider = services.BuildServiceProvider();
 
-        // 2️⃣ Resolve the RebateService
+        // Resolve the RebateService
         var rebateService = serviceProvider.GetRequiredService<IRebateService>();
 
-        // 3️⃣ Prompt for user input
+        //  Prompt for user input
         Console.WriteLine("Enter Rebate Identifier:");
         var rebateId = Console.ReadLine();
 
@@ -42,7 +42,7 @@ class Program
         var volumeInput = Console.ReadLine();
         decimal.TryParse(volumeInput, out var volume);
 
-        // 4️⃣ Call the service
+        // Call the service
         var result = rebateService.Calculate(new CalculateRebateRequest
         {
             RebateIdentifier = rebateId,
@@ -50,9 +50,15 @@ class Program
             Volume = volume
         });
 
-        // 5️⃣ Display result
-        Console.WriteLine(result.Success
-            ? "✅ Rebate calculation succeeded!"
-            : "❌ Rebate calculation failed.");
+        // 5️Display result
+        if (result.Success)
+        {
+            Console.WriteLine("Rebate calculation succeeded!");
+            Console.WriteLine($"Calculated Rebate Amount: {result.RebateAmount:C}");  // displays as currency
+        }
+        else
+        {
+            Console.WriteLine("Rebate calculation failed.");
+        }
     }
 }

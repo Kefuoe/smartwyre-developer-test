@@ -49,11 +49,13 @@ public class RebateService : IRebateService
         {
             var rebateAmount = calculator.CalculateRebate(rebate, product, request);
             _rebateDataStore.StoreCalculationResult(rebate, rebateAmount);
-            result.Success = true;
+            result.Success = rebateAmount > 0;
+            result.RebateAmount = rebateAmount;   // store the calculated amount
         }
         catch
         {
             result.Success = false;
+            result.RebateAmount = 0; // ensure rebate amount is set to
         }
 
         return result;
