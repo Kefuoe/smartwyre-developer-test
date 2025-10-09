@@ -8,6 +8,8 @@ namespace Smartwyre.DeveloperTest.Services;
 
 public class RebateService : IRebateService
 {
+    //Uses strategy pattern to delegate the actual calculation to the correct calculator.
+
     private readonly IRebateDataStore _rebateDataStore;
     private readonly IProductDataStore _productDataStore;
     private readonly IEnumerable<IIncentiveCalculator> _calculators;
@@ -43,12 +45,16 @@ public class RebateService : IRebateService
             return result;
         }
 
-        var rebateAmount = calculator.CalculateRebate(rebate, product, request);
-
-        result.Success = rebateAmount > 0;
-
-        if (result.Success)
+        try
+        {
+            var rebateAmount = calculator.CalculateRebate(rebate, product, request);
             _rebateDataStore.StoreCalculationResult(rebate, rebateAmount);
+            result.Success = true;
+        }
+        catch
+        {
+            result.Success = false;
+        }
 
         return result;
     }
