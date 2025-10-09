@@ -35,10 +35,6 @@ namespace Smartwyre.DeveloperTest.Tests
             rebateStoreMock.Verify(r => r.StoreCalculationResult(rebate, 100m), Times.Once);
         }
 
-        // --------------------------------------------------------------------
-        // Additional Comprehensive Unit Tests
-        // --------------------------------------------------------------------
-
         [Fact]
         public void Calculate_ShouldReturnFailure_WhenRebateNotFound()
         {
